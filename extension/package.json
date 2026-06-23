@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "经典小游戏合集 Chrome 浏览器插件",
+  "description": "经典小游戏合集 Chrome 浏览器插件 — 可按游戏组合打包",
   "scripts": {
-    "dev": "vite build --watch",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node scripts/build.mjs",
+    "build:all": "node scripts/build.mjs --all",
+    "build:list": "node scripts/build.mjs --list",
+    "dev": "node scripts/build.mjs --watch",
+    "games": "node scripts/build.mjs --list",
+    "build:select": "node scripts/select-build.mjs"
   },
   "devDependencies": {
     "vite": "^6.2.0"

@@ -1,6 +1,8 @@
 # 经典小游戏合集 — Chrome 浏览器插件
 
-一款 Chrome 扩展，内置 **超级玛丽**、**坦克大战**、**魂斗罗** 三款经典风格小游戏。
+Chrome 扩展，内置多款经典风格小游戏。**每个游戏独立目录**，打包时可**任意组合**选入。
+
+当前游戏：超级玛丽、坦克大战、魂斗罗、50层魔塔
 
 ## 环境要求
 
@@ -8,71 +10,88 @@
 |------|------|
 | Node.js | 18+ |
 | npm | 9+ |
-| 浏览器 | Google Chrome 88+（或 Edge、Brave 等 Chromium 内核浏览器） |
+| 浏览器 | Chrome 88+（或 Chromium 内核浏览器） |
 
-## 构建与安装
-
-```bash
-cd extension
-npm install
-npm run build
-```
-
-构建产物输出到 `extension/dist/` 目录。
-
-### 加载到 Chrome
-
-1. 打开 `chrome://extensions/`
-2. 开启右上角 **开发者模式**
-3. 点击 **加载已解压的扩展程序**
-4. 选择 **`extension/dist`** 目录（不是 `extension` 或项目根目录）
-
-加载成功后，点击浏览器工具栏插件图标即可选择游戏。
-
-### 开发模式（监听文件变化自动构建）
+## 快速开始
 
 ```bash
 cd extension
 npm install
-npm run dev
+npm run build          # 按 build.config.json 默认组合打包
 ```
 
-修改 `extension/src/` 下的源码后，Vite 会自动重新构建。在 `chrome://extensions/` 点击扩展的 **刷新** 按钮，并刷新游戏页面即可看到更新。
+构建产物在 `extension/dist/`，在 `chrome://extensions/` 加载该目录。
+
+## 按需组合打包
+
+```bash
+# 指定游戏组合
+npm run build -- --games=mario,tank
+
+# 打包全部游戏
+npm run build:all
+
+# 仅魔塔
+npm run build -- --games=magic-tower
+
+# 环境变量
+GAMES=contra,mario npm run build
+
+# 交互式选择
+npm run build:select
+
+# 列出所有可用游戏
+npm run games
+```
+
+修改默认打包列表：编辑 `extension/build.config.json` 中的 `games` 数组。
+
+## 开发模式
+
+```bash
+npm run dev    # 监听源码变更并自动重新构建
+```
+
+修改 `games/` 或 `shared/` 后，在 `chrome://extensions/` 刷新扩展即可。
 
 ## 项目结构
 
 ```
 small-game/
 ├── README.md
-└── extension/
-    ├── package.json          # 依赖与脚本
-    ├── vite.config.js        # Vite 构建配置
-    ├── public/               # 静态资源（原样复制到 dist）
-    │   ├── manifest.json     # Chrome 扩展清单
-    │   └── icons/            # 插件图标
-    ├── src/                  # 源码（开发时编辑此目录）
-    │   ├── popup.html        # 插件弹窗
-    │   ├── styles/           # 样式
-    │   ├── js/engine.js      # 共享游戏引擎
-    │   └── games/            # 三款游戏
-    │       ├── mario/
-    │       ├── tank/
-    │       └── contra/
-    └── dist/                 # 构建输出（npm run build 生成，加载此目录）
-        ├── manifest.json
-        ├── popup.html
-        ├── icons/
-        ├── assets/           # 打包后的 JS / CSS
-        └── games/
+├── extension/
+│   ├── build.config.json     # 默认打包游戏列表 + 扩展名称
+│   ├── vite.config.js        # Vite 多入口（按 BUILD_GAME_IDS 动态）
+│   ├── package.json
+│   ├── games/                # ★ 每个游戏独立包（开发主目录）
+│   │   ├── mario/
+│   │   ├── tank/
+│   │   ├── contra/
+│   │   ├── magic-tower/
+│   │   └── README.md         # 添加新游戏说明
+│   ├── shared/               # 共享引擎与样式
+│   │   ├── js/engine.js
+│   │   ├── js/pixelArt.js
+│   │   └── styles/
+│   ├── shell/                # 扩展壳资源（图标等）
+│   ├── scripts/
+│   │   ├── build.mjs         # 打包主入口
+│   │   ├── select-build.mjs  # 交互式选游戏
+│   │   ├── games-registry.mjs
+│   │   └── generate-extension.mjs  # 生成 manifest / popup
+│   └── dist/                 # 构建输出（加载此目录）
 ```
 
 ## npm 脚本
 
 | 命令 | 说明 |
 |------|------|
-| `npm run build` | 生产构建，输出到 `dist/` |
-| `npm run dev` | 监听模式，文件变更时自动重新构建 |
-| `npm run preview` | 本地预览（可选） |
+| `npm run build` | 按 `build.config.json` 默认列表打包 |
+| `npm run build:all` | 打包 `games/` 下全部游戏 |
+| `npm run build -- --games=a,b` | 指定组合 |
+| `npm run build:select` | 交互式选择组合 |
+| `npm run games` | 列出可用游戏 |
+| `npm run dev` | 监听模式自动构建 |
 
 ## 游戏操作
 
@@ -81,45 +100,38 @@ small-game/
 | 移动 | `←` `→` 或 `A` `D` |
 | 上下移动（坦克大战） | `↑` `↓` 或 `W` `S` |
 | 跳跃 | `空格` / `W` / `↑` |
-| 射击（坦克大战、魂斗罗） | `J` 或 `Z` |
-| 开始游戏 | 空格 或 点击「开始游戏」 |
+| 射击 | `J` 或 `Z` |
 
-### 各游戏目标
+### 50层魔塔
 
-- **超级玛丽**：跳跃闯关，收集金币，踩敌人，到达旗杆（共 3 关）
-- **坦克大战**：消灭 20 辆敌方坦克，保护底部基地
-- **魂斗罗**：横版射击前进，消灭敌人到达终点（共 3 关）
+- 在弹窗中点击后于**新标签页**打开
+- 快捷键 **Ctrl+Shift+T**（Mac: Cmd+Shift+T）直接打开魔塔
+- 方向键移动，点击画面解锁音效
 
-## 打包分发（可选）
+## 打包分发
 
-构建完成后，可将 `extension/dist/` 目录：
+构建完成后将 `extension/dist/` ZIP 压缩，或使用 Chrome「打包扩展程序」生成 `.crx`。
 
-- 直接 ZIP 压缩分发给他人（解压后按上述步骤加载），或
-- 在 `chrome://extensions/` 使用 **打包扩展程序** 生成 `.crx` 安装包
+`dist/build-manifest.json` 记录本次打包包含的游戏列表。
 
 ## 常见问题
 
 ### 应该加载哪个目录？
 
-必须加载 **`extension/dist`**。若加载 `extension/src` 或项目根目录，扩展将无法正常工作。
+必须加载 **`extension/dist`**（构建后生成）。
 
-### 修改代码后没有生效？
+### 修改代码后没生效？
 
-1. 重新执行 `npm run build`（或使用 `npm run dev` 自动构建）
-2. 在 `chrome://extensions/` 点击扩展的 **刷新** 按钮
-3. 刷新游戏标签页
-
-### 构建失败：找不到 Node.js
-
-请先安装 [Node.js LTS](https://nodejs.org/)，确认 `node -v` 和 `npm -v` 可用。
+1. 重新 `npm run build` 或 `npm run dev`
+2. 在 `chrome://extensions/` 刷新扩展
+3. 刷新游戏页面
 
 ## 版本信息
 
 - 扩展版本：`1.0.0`
-- Manifest 版本：`3`
-- 构建工具：Vite 6
-- 权限：无额外权限
+- Manifest：`3`
+- 构建：Vite 6 + 自定义组合打包脚本
 
 ## 许可证
 
-仅供学习与交流使用。游戏玩法致敬经典作品，不涉及原版素材与商业用途。
+仅供学习与交流使用。

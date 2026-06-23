@@ -1,0 +1,31 @@
+{
+  "id": "magic-tower",
+  "name": "魔塔",
+  "description": "经典魔塔，像素复刻",
+  "icon": "🏰",
+  "cardClass": "magic-tower",
+  "entry": "games/magic-tower/game.html",
+  "type": "static",
+  "openInNewTab": true,
+  "extension": {
+    "permissions": ["storage"],
+    "commands": {
+      "open-magic-tower": {
+        "suggested_key": {
+          "default": "Ctrl+Shift+T",
+          "mac": "Command+Shift+T"
+        },
+        "description": "打开50层魔塔"
+      }
+    },
+    "webAccessibleResources": [
+      {
+        "resources": ["games/magic-tower/**/*"],
+        "matches": ["<all_urls>"]
+      }
+    ],
+    "commandHandlers": {
+      "open-magic-tower": "games/magic-tower/game.html"
+    }
+  }
+}

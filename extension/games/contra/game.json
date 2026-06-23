@@ -1,0 +1,9 @@
+{
+  "id": "contra",
+  "name": "魂斗罗",
+  "description": "横版射击，消灭敌人",
+  "icon": "🔫",
+  "cardClass": "contra",
+  "entry": "games/contra/index.html",
+  "type": "vite"
+}

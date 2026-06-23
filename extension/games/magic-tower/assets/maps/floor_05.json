@@ -1,0 +1,29 @@
+{
+  "floor": 5,
+  "width": 11,
+  "height": 11,
+  "tiles": [
+    1,1,1,1,1,1,1,1,1,1,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,6,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,1,1,1,1,1,1,1,1,1,1
+  ],
+  "entities": [
+    { "id": "i1", "type": "item", "subtype": "sacred_sword", "x": 3, "y": 4 },
+    { "id": "i2", "type": "item", "subtype": "sacred_shield", "x": 7, "y": 4 },
+    { "id": "i3", "type": "item", "subtype": "flyer", "x": 5, "y": 6 },
+    { "id": "i4", "type": "item", "subtype": "blue_potion", "x": 3, "y": 6 },
+    { "id": "m1", "type": "monster", "subtype": "knight", "x": 5, "y": 4 },
+    { "id": "m2", "type": "monster", "subtype": "boss", "x": 5, "y": 3 }
+  ],
+  "playerStart": { "x": 5, "y": 8 },
+  "stairUp": null,
+  "stairDown": { "x": 5, "y": 8, "toFloor": 4, "toX": 5, "toY": 8 }
+}

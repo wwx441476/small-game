@@ -1,0 +1,41 @@
+{
+  "floor": 1,
+  "width": 11,
+  "height": 11,
+  "tiles": [
+    1,1,1,1,1,1,1,1,1,1,1,
+    1,5,0,0,1,0,0,0,1,0,1,
+    1,0,0,0,1,0,0,0,1,0,1,
+    1,0,0,0,1,2,0,0,1,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,1,1,0,1,0,1,0,1,0,1,
+    1,0,0,0,1,0,0,0,1,0,1,
+    1,0,1,0,1,2,0,0,1,0,1,
+    1,0,1,0,0,0,0,0,0,0,1,
+    1,0,0,0,0,0,0,0,0,0,1,
+    1,1,1,1,1,1,1,1,1,1,1
+  ],
+  "entities": [
+    { "id": "m1",  "type": "monster", "subtype": "slime",     "x": 2, "y": 4 },
+    { "id": "m2",  "type": "monster", "subtype": "slime_red", "x": 4, "y": 2 },
+    { "id": "m3",  "type": "monster", "subtype": "slime",     "x": 7, "y": 2 },
+    { "id": "m4",  "type": "monster", "subtype": "bat",       "x": 9, "y": 2 },
+    { "id": "m5",  "type": "monster", "subtype": "skeleton",  "x": 2, "y": 6 },
+    { "id": "m6",  "type": "monster", "subtype": "guard",     "x": 6, "y": 6 },
+    { "id": "m7",  "type": "monster", "subtype": "bat",       "x": 9, "y": 6 },
+    { "id": "m8",  "type": "monster", "subtype": "skeleton",  "x": 4, "y": 8 },
+    { "id": "m9",  "type": "monster", "subtype": "slime_red", "x": 7, "y": 8 },
+    { "id": "m10", "type": "monster", "subtype": "boss",      "x": 8, "y": 4 },
+
+    { "id": "i1",  "type": "item", "subtype": "yellow_key",  "x": 3, "y": 1 },
+    { "id": "i2",  "type": "item", "subtype": "yellow_key",  "x": 8, "y": 3 },
+    { "id": "i3",  "type": "item", "subtype": "red_potion",  "x": 6, "y": 2 },
+    { "id": "i4",  "type": "item", "subtype": "blue_potion", "x": 3, "y": 3 },
+    { "id": "i5",  "type": "item", "subtype": "red_gem",     "x": 7, "y": 4 },
+    { "id": "i6",  "type": "item", "subtype": "blue_gem",    "x": 2, "y": 8 },
+    { "id": "i7",  "type": "item", "subtype": "earthquake",  "x": 9, "y": 8 }
+  ],
+  "playerStart": { "x": 5, "y": 9 },
+  "stairUp": { "x": 1, "y": 1, "toFloor": 2, "toX": 5, "toY": 8 },
+  "stairDown": null
+}

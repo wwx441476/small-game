@@ -1,0 +1,9 @@
+{
+  "id": "mario",
+  "name": "超级玛丽",
+  "description": "跳跃闯关，收集金币",
+  "icon": "🍄",
+  "cardClass": "mario",
+  "entry": "games/mario/index.html",
+  "type": "vite"
+}

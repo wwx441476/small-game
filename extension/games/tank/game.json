@@ -1,0 +1,9 @@
+{
+  "id": "tank",
+  "name": "坦克大战",
+  "description": "消灭敌方坦克",
+  "icon": "🛡️",
+  "cardClass": "tank",
+  "entry": "games/tank/index.html",
+  "type": "vite"
+}

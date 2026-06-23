@@ -1,0 +1,8 @@
+{
+  "games": ["mario", "tank", "contra", "magic-tower"],
+  "extension": {
+    "name": "经典小游戏合集",
+    "version": "1.0.0",
+    "description": "多款经典小游戏 Chrome 插件，可按需组合打包"
+  }
+}
