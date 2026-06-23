@@ -1,0 +1,88 @@
+body {
+  width: 320px;
+  min-height: 400px;
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(160deg, #1a1a2e, #0f3460);
+  color: #eee;
+}
+
+.popup {
+  padding: 16px;
+}
+
+.popup-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.popup-header h1 {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, #ffd700, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.popup-header p {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.game-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.game-card.mario {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.3), rgba(192, 57, 43, 0.2));
+}
+
+.game-card.tank {
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.3), rgba(39, 174, 96, 0.2));
+}
+
+.game-card.contra {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(41, 128, 185, 0.2));
+}
+
+.game-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.game-info h2 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.game-info p {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+.popup-footer {
+  text-align: center;
+  margin-top: 14px;
+  color: #666;
+  font-size: 0.7rem;
+}

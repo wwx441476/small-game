@@ -1,0 +1,23 @@
+# 依赖（npm install）
+extension/node_modules/
+
+# 构建产物（npm run build）
+extension/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志与缓存
+*.log
+npm-debug.log*
+.npm
+
+# Chrome 扩展打包私钥（勿提交）
+*.pem

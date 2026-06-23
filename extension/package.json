@@ -1,0 +1,15 @@
+{
+  "name": "classic-games-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "经典小游戏合集 Chrome 浏览器插件",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
